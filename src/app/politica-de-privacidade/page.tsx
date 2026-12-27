@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Política de Privacidade"
       description="Esta política explica como tratamos dados pessoais no estuda.app durante o acesso à plataforma, autenticação, contratação da assinatura e uso dos recursos disponíveis."
-      lastUpdated="20 de outubro de 2026"
+      lastUpdated="27 de dezembro de 2026"
     >
       <section>
         <h2>1. Quem trata os dados</h2>
@@ -30,7 +30,9 @@ export default function PrivacyPolicyPage() {
         <h2>2. Dados que podemos coletar</h2>
         <p>Dependendo da sua interação com o estuda.app, podemos tratar as seguintes categorias de dados:</p>
         <ul>
-          <li>dados de identificação e contato, como número de telefone informado para autenticação;</li>
+          <li>dados de identificação e contato, como número de telefone informado para autenticação e nome, se você preencher no perfil;</li>
+          <li>e-mail ou celular que você deixa na lista de espera, usado só para avisar dos lançamentos;</li>
+          <li>e-mail informado na compra de pacotes de simulados, usado para confirmar o pedido e liberar o acesso;</li>
           <li>dados de acesso e uso, como ações realizadas na plataforma, preferências e histórico de utilização;</li>
           <li>dados técnicos, como endereço IP, tipo de dispositivo, navegador, data e hora de acesso;</li>
           <li>dados relacionados à assinatura, como plano contratado, status do pagamento e identificadores da transação;</li>
@@ -81,7 +83,8 @@ export default function PrivacyPolicyPage() {
           <li>Google AdMob (Google LLC e afiliadas), que exibe anúncios na versão gratuita e pode tratar dados como identificador de publicidade e dados do dispositivo;</li>
           <li>
             provedores de inteligência artificial que geram as respostas do Tutor IA — Google (Gemini) e DeepSeek — que recebem
-            apenas o texto da pergunta enviada ao tutor e o tema de estudo, sem seu nome, telefone ou outros dados de cadastro;
+            a pergunta enviada ao tutor, as mensagens recentes da conversa e o conteúdo em estudo (o resumo ou a questão, com a
+            resposta que você marcou), sem seu nome, telefone ou outros dados de cadastro;
           </li>
           <li>autoridades públicas ou terceiros, quando necessário para cumprimento de obrigação legal ou proteção de direitos.</li>
         </ul>
@@ -151,7 +154,11 @@ export default function PrivacyPolicyPage() {
           eliminação, portabilidade ou informações sobre compartilhamento, quando cabível.
         </p>
         <p>
-          Para exercer seus direitos, utilize os canais oficiais de atendimento informados no site ou no aplicativo. Poderemos
+          Você pode excluir sua conta e os dados ligados a ela pelo próprio aplicativo ou por e-mail: veja{" "}
+          <a href="/exclusao-de-conta">Exclusão de conta e dados</a>.
+        </p>
+        <p>
+          Para exercer seus outros direitos, utilize os canais oficiais de atendimento informados no site ou no aplicativo. Poderemos
           solicitar informações adicionais para confirmar sua identidade antes de atender à solicitação.
         </p>
       </section>

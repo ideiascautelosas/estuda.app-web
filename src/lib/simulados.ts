@@ -65,6 +65,74 @@ export interface PackageFacts {
 }
 
 export const PACKAGE_FACTS: Record<string, PackageFacts> = {
+  "pc-pe-2026-agente": {
+    sigla: "PC/PE",
+    prova: "2027-03-07",
+    provaLonga: "07/03/2027, à tarde (prevista)",
+    formato: "Múltipla escolha · 60 questões",
+    vagas: "1.200",
+    remuneracao: "R$ 5.667,92",
+    edital: "Edital nº 1 – PC/PE, de 2/10/2026, com as retificações",
+    distribuicao: "O edital fixa 20 questões de Noções de Direito e 40 de Conhecimentos Específicos, sem divisão por disciplina; esta divisão é do estuda.app.",
+    disciplinas: [
+      ["Língua Portuguesa", 12],
+      ["Informática", 8],
+      ["Raciocínio Lógico", 8],
+      ["Contabilidade Geral", 6],
+      ["Estatística", 6],
+      ["Noções de Direito Penal", 5],
+      ["Noções de Direito Constitucional", 4],
+      ["Noções de Direito Administrativo", 4],
+      ["Noções de Direito Processual Penal", 4],
+      ["Legislação Estadual", 3],
+    ],
+  },
+  "pc-pe-2026-escrivao": {
+    sigla: "PC/PE",
+    prova: "2027-03-07",
+    provaLonga: "07/03/2027, de manhã (prevista)",
+    formato: "Múltipla escolha · 60 questões",
+    vagas: "70",
+    remuneracao: "R$ 5.667,92",
+    edital: "Edital nº 1 – PC/PE, de 2/10/2026, com as retificações",
+    distribuicao: "O edital fixa 20 questões de Noções de Direito e 40 de Conhecimentos Específicos, sem divisão por disciplina; esta divisão é do estuda.app.",
+    disciplinas: [
+      ["Língua Portuguesa", 12],
+      ["Informática", 8],
+      ["Raciocínio Lógico", 8],
+      ["Noções de Arquivologia", 7],
+      ["Estatística", 5],
+      ["Noções de Direito Penal", 5],
+      ["Noções de Direito Constitucional", 4],
+      ["Noções de Direito Administrativo", 4],
+      ["Noções de Direito Processual Penal", 4],
+      ["Legislação Estadual", 3],
+    ],
+  },
+  "pc-pe-2026-delegado": {
+    sigla: "PC/PE",
+    prova: "2027-03-14",
+    provaLonga: "14/03/2027, de manhã (prevista)",
+    formato: "Múltipla escolha · 100 questões",
+    vagas: "45",
+    remuneracao: "R$ 13.560,00",
+    edital: "Edital nº 1 – PC/PE, de 2/10/2026, com as retificações",
+    distribuicao: "Divisão por disciplina fixada no próprio edital.",
+    disciplinas: [
+      ["Direito Penal", 15],
+      ["Direito Processual Penal", 15],
+      ["Direito Constitucional", 12],
+      ["Direito Administrativo", 12],
+      ["Legislação Penal e Processual Penal Extravagante", 10],
+      ["Direito Civil e Empresarial", 6],
+      ["Legislação Estadual", 5],
+      ["Medicina Legal", 5],
+      ["Criminologia", 5],
+      ["Direitos Humanos", 5],
+      ["Direito Tributário", 5],
+      ["Direito Ambiental", 5],
+    ],
+  },
   "pc-al-2026-agente": {
     sigla: "PC/AL",
     prova: "2026-12-06",
@@ -133,6 +201,17 @@ export function formatISODate(iso: string): string {
 export function daysUntil(iso: string): number {
   const target = new Date(`${iso}T08:00:00-03:00`).getTime();
   return Math.max(0, Math.ceil((target - Date.now()) / 86_400_000));
+}
+
+// The prova's day has passed in Brasília: the package leaves the catalog and
+// can't be bought anymore (buyers keep it in Meus simulados).
+export function isPastProva(iso: string, now = new Date()): boolean {
+  return iso < now.toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+}
+
+export function isOnSale(id: string): boolean {
+  const facts = PACKAGE_FACTS[id];
+  return !facts || !isPastProva(facts.prova);
 }
 
 export function splitItems(items: PackageItem[]) {

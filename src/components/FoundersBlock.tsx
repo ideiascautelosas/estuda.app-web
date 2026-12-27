@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FOUNDER_NAMES } from "@/lib/founders";
 
 // Only what the founders can back up: keep these in step with the facts,
 // not with marketing copy.
@@ -19,7 +20,7 @@ export function FoundersBlock() {
             <p className="text-xs font-bold uppercase tracking-wide text-slate-300">Quem está por trás</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">Feito por quem já passou na prova</h2>
             <p className="mt-4 max-w-lg text-slate-300">
-              Os fundadores somam mais de 5 aprovações em concursos federais, estaduais e municipais. O app é o método que eles usaram, agora no
+              {FOUNDER_NAMES} somam 5 ou mais aprovações em concursos federais, estaduais e municipais. O app é o método que eles usaram, agora no
               seu bolso.
             </p>
             <Link href="/sobre" className="mt-6 inline-block py-2 font-semibold text-slate-50 underline-offset-4 hover:underline">

@@ -16,6 +16,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = pageMetadata("/", SITE_TITLE, SITE_DESCRIPTION);
 
+// Rebuilt hourly so concursos leave the page once their prova has passed.
+export const revalidate = 3600;
+
 const FALLBACK_PREMIUM: PlanOut = {
   id: "premium",
   name: "Premium",
@@ -120,6 +123,7 @@ export default async function Home() {
             <a href="#mentor" className="hover:text-slate-900">Como funciona</a>
             <a href="#recursos" className="hover:text-slate-900">Recursos</a>
             <a href="#preco" className="hover:text-slate-900">Preço</a>
+            <Link href="/simulados" className="hover:text-slate-900">Simulados</Link>
             <Link href="/sobre" className="hover:text-slate-900">Quem somos</Link>
             <a href="#faq" className="hover:text-slate-900">Dúvidas</a>
           </nav>

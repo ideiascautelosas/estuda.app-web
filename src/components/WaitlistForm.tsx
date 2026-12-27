@@ -12,7 +12,15 @@ type Status = "idle" | "loading" | "success" | "error";
 // "Quero ser avisado" on the pre-launch page. One field takes an e-mail or a
 // celular: visitors pick whichever they prefer without choosing a tab first,
 // and the API tells the two apart.
-export function WaitlistForm({ placement, align = "center" }: { placement: string; align?: "center" | "start" }) {
+export function WaitlistForm({
+  placement,
+  align = "center",
+  subject = "app",
+}: {
+  placement: string;
+  align?: "center" | "start";
+  subject?: "app" | "simulados";
+}) {
   const id = useId();
   const [contact, setContact] = useState("");
   const [website, setWebsite] = useState("");
@@ -47,7 +55,7 @@ export function WaitlistForm({ placement, align = "center" }: { placement: strin
     return (
       <div role="status" className={`flex w-full max-w-md flex-col gap-1 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 ${alignment}`}>
         <p className="text-base font-bold text-emerald-900">Pronto! Você está na lista.</p>
-        <p className="text-sm text-emerald-700">Avisamos assim que o estuda.app chegar à App Store e ao Google Play.</p>
+        <p className="text-sm text-emerald-700">{subject === "simulados" ? "Avisamos assim que os simulados estiverem disponíveis." : "Avisamos assim que o estuda.app chegar à App Store e ao Google Play."}</p>
       </div>
     );
   }
@@ -98,7 +106,7 @@ export function WaitlistForm({ placement, align = "center" }: { placement: strin
         </p>
       )}
       <p className="text-xs leading-relaxed text-slate-500">
-        Ao enviar, você autoriza o estuda.app a usar este contato só para avisar do lançamento, conforme a{" "}
+        Ao enviar, você autoriza o estuda.app a usar este contato só para avisar do lançamento{subject === "simulados" ? " dos simulados e do app" : ""}, conforme a{" "}
         <Link href="/politica-de-privacidade" className="font-medium text-slate-700 underline-offset-2 hover:text-slate-900 hover:underline">
           Política de Privacidade
         </Link>

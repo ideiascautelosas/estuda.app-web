@@ -27,6 +27,12 @@ export function SiteFooter({ showDownloads = true }: { showDownloads?: boolean }
             <Link href="/politica-de-cancelamento" className="transition hover:text-slate-700">
               Política de Cancelamento
             </Link>
+            <Link href="/exclusao-de-conta" className="transition hover:text-slate-700">
+              Exclusão de conta
+            </Link>
+            <Link href="/suporte" className="transition hover:text-slate-700">
+              Suporte
+            </Link>
             <CookieSettingsButton className="transition hover:text-slate-700" />
           </nav>
           <ThemeToggle />
