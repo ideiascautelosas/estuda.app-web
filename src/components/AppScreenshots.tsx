@@ -16,9 +16,9 @@ type Screenshot = {
 const SCREENSHOTS: Screenshot[] = [
   {
     screen: "dashboard",
-    alt: "Tela inicial do app estuda.app, mostrando os dias até a prova, o estudo do dia e os temas críticos",
+    alt: "Tela inicial do app estuda.app, mostrando os dias até a prova, o estudo do dia e a meta da semana",
     title: "Seu mentor diz o que estudar hoje",
-    desc: "Quantos dias faltam, o bloco de estudo do dia e os temas críticos da sua banca, em um lugar só.",
+    desc: "Quantos dias faltam, o bloco de estudo do dia e a sua meta da semana, em um lugar só.",
   },
   {
     screen: "plano",
@@ -28,15 +28,15 @@ const SCREENSHOTS: Screenshot[] = [
   },
   {
     screen: "simulados",
-    alt: "Tela de simulados do app estuda.app, mostrando os tipos de simulado disponíveis e o histórico de provas feitas",
+    alt: "Tela de simulados do app estuda.app, mostrando os tipos de simulado disponíveis",
     title: "Simulados no formato da banca",
     desc: "Diagnóstico, simulado completo ou foco no seu tema fraco, sempre com correção comentada.",
   },
   {
     screen: "resultado",
-    alt: "Tela de resultado de um simulado do app estuda.app, com nota, desempenho por matéria e comparativo com outros candidatos",
-    title: "Resultado com comparativo",
-    desc: "Sua nota, o desempenho por matéria e como você fica na frente de outros candidatos ao mesmo cargo.",
+    alt: "Tela de resultado de um simulado do app estuda.app, com a nota, o tempo médio por questão e o desempenho por matéria",
+    title: "Resultado na hora",
+    desc: "Sua nota, o tempo médio por questão e o acerto em cada matéria, com a correção comentada.",
   },
   {
     screen: "revisao",
@@ -46,14 +46,14 @@ const SCREENSHOTS: Screenshot[] = [
   },
   {
     screen: "resumos",
-    alt: "Tela de resumos do app estuda.app, com os resumos dos temas do edital",
+    alt: "Resumo de Língua Portuguesa aberto no app estuda.app, com os pontos essenciais sobre pontuação",
     title: "Resumos do que mais cai",
     desc: "Resumos revisados dos temas do seu edital, sugeridos a partir dos seus erros.",
   },
   {
     screen: "tutor",
-    alt: "Tela do Tutor com IA do app estuda.app, explicando um tema a partir de um resumo",
-    title: "Tutor com IA",
+    alt: "Conversa com a Vera, a tutora com IA do app estuda.app, explicando a diferença entre taxa e preço público",
+    title: "Vera, sua tutora com IA",
     desc: "Tire dúvidas sobre o resumo ou a questão que você errou, sem sair do estudo.",
   },
   {
@@ -65,13 +65,13 @@ const SCREENSHOTS: Screenshot[] = [
   },
   {
     screen: "insights",
-    alt: "Tela de incidência por tema do app estuda.app, listando os temas que mais caem na banca por prioridade",
-    title: "Incidência por tema",
+    alt: "Tela de incidência por matéria do app estuda.app, listando as matérias que mais caem na banca e o acerto do aluno",
+    title: "Incidência por matéria",
     desc: "Descubra exatamente o que mais cai nas últimas provas da sua banca para o seu cargo.",
   },
   {
     screen: "painel",
-    alt: "Painel de desempenho do app estuda.app, mostrando visão geral, consistência e desempenho por matéria",
+    alt: "Painel de desempenho do app estuda.app, mostrando tempo de estudo, acerto médio, tendência e consistência",
     title: "Painel de desempenho",
     desc: "Consistência, eficiência, prontidão para a prova e recomendações personalizadas em um só lugar.",
   },
@@ -83,7 +83,7 @@ const SCREENSHOTS: Screenshot[] = [
   },
   {
     screen: "concursos",
-    alt: "Tela de seleção de concursos do app estuda.app, com dois concursos cadastrados e um deles ativo",
+    alt: "Tela de concursos do app estuda.app, com dois concursos cadastrados e um deles ativo",
     title: "Mais de um concurso",
     desc: "Prepare-se para mais de um concurso ao mesmo tempo e troque qual está ativo quando quiser.",
   },
