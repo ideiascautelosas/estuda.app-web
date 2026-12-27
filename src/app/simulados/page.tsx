@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SimuladosHeader } from "@/components/simulados/SimuladosHeader";
 import { PackageCatalog } from "@/components/simulados/PackageCatalog";
-import { fetchPackages } from "@/lib/simulados";
+import { UpcomingPackages } from "@/components/simulados/UpcomingPackages";
+import { fetchPackages, isOnSale } from "@/lib/simulados";
+import { upcomingPackages } from "@/lib/upcoming";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
@@ -14,7 +16,8 @@ export const metadata: Metadata = pageMetadata(
 export const revalidate = 300;
 
 export default async function SimuladosPage() {
-  const packages = await fetchPackages();
+  const packages = (await fetchPackages()).filter((p) => isOnSale(p.id));
+  const upcoming = upcomingPackages(packages.map((p) => p.id));
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
@@ -32,7 +35,11 @@ export default async function SimuladosPage() {
             senha ficam em Meus simulados, aqui no site. Você entra com um código enviado ao seu e-mail.
           </p>
         </section>
-        <PackageCatalog packages={packages} />
+        {packages.length > 0 && <PackageCatalog packages={packages} />}
+        <UpcomingPackages items={upcoming} placement="simulados_upcoming" />
+        {packages.length + upcoming.length === 0 && (
+          <p className="px-6 py-10 text-center text-slate-500">Os próximos pacotes estão sendo preparados. Volte em breve.</p>
+        )}
         <p className="mx-auto max-w-3xl px-6 pb-16 text-center text-sm text-slate-500">
           Os simulados do estuda.app são inéditos, não são provas oficiais e não têm vínculo com as bancas ou os órgãos. Datas, vagas e
           formato conforme os editais.

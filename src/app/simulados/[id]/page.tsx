@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { BuyBox } from "@/components/simulados/BuyBox";
 import { Check } from "@/components/simulados/PackageCatalog";
 import { SimuladosHeader } from "@/components/simulados/SimuladosHeader";
-import { PACKAGE_FACTS, bonusSummary, fetchPackage, formatISODate, miniAssunto, splitItems } from "@/lib/simulados";
+import { PACKAGE_FACTS, bonusSummary, fetchPackage, formatISODate, isOnSale, miniAssunto, splitItems } from "@/lib/simulados";
 import { pageMetadata } from "@/lib/site";
 
 export const revalidate = 300;
@@ -141,7 +141,14 @@ export default async function PackagePage(props: PageProps<"/simulados/[id]">) {
                 <li key={i} className="flex items-start gap-2"><Check /><span>{i}</span></li>
               ))}
             </ul>
-            <BuyBox pkg={pkg} />
+            {isOnSale(pkg.id) ? (
+              <BuyBox pkg={pkg} />
+            ) : (
+              <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
+                A prova deste concurso já passou e o pacote saiu de venda. Quem comprou continua com acesso em{" "}
+                <Link href="/meus-simulados" className="font-semibold text-brand">Meus simulados</Link>.
+              </p>
+            )}
             <p className="text-xs text-slate-500">
               Ao continuar, você concorda com os <Link href="/termos-de-uso" className="text-brand">Termos de Uso</Link> e com a{" "}
               <Link href="/politica-de-privacidade" className="text-brand">Política de Privacidade</Link>.

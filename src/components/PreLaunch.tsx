@@ -1,19 +1,23 @@
 import Image from "next/image";
+import Link from "next/link";
+import { FoundersBlock } from "@/components/FoundersBlock";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ThemedScreenshot } from "@/components/ThemedScreenshot";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { UpcomingPackages } from "@/components/simulados/UpcomingPackages";
+import { upcomingPackages } from "@/lib/upcoming";
 
 const HIGHLIGHTS = [
   {
     screen: "dashboard",
-    alt: "Tela inicial do app estuda.app com o estudo do dia e os temas críticos",
+    alt: "Tela inicial do app estuda.app com o estudo do dia e a meta da semana",
     title: "Um mentor que diz o que estudar hoje",
     desc: "O app monta seus blocos de estudo com as horas da sua semana e a data da prova, e reorganiza o plano a cada simulado conforme o que você já domina.",
   },
   {
     screen: "simulados",
-    alt: "Tela de simulados do app estuda.app com os tipos de simulado e o histórico",
+    alt: "Tela de simulados do app estuda.app com os tipos de simulado",
     title: "Simulados no formato da banca",
     desc: "Questões de provas anteriores da sua banca, montadas com o peso de cada matéria no edital. Correção comentada, com a justificativa da própria banca quando ela publica.",
   },
@@ -25,15 +29,15 @@ const HIGHLIGHTS = [
   },
   {
     screen: "insights",
-    alt: "Tela de incidência por tema do app estuda.app",
+    alt: "Tela de incidência por matéria do app estuda.app",
     title: "Saiba o que mais cai",
     desc: "A incidência de cada matéria e tema nas últimas provas da banca, para estudar primeiro o que mais pesa na nota.",
   },
   {
     screen: "tutor",
-    alt: "Tela do Tutor com IA do app estuda.app explicando um tema a partir de um resumo",
-    title: "Resumos e Tutor com IA",
-    desc: "Resumos revisados dos temas do edital, sugeridos a partir dos seus erros, e um tutor que explica a dúvida na hora.",
+    alt: "Conversa com a Vera, a tutora com IA do app estuda.app, explicando uma dúvida de Direito Tributário",
+    title: "Resumos e a Vera, tutora com IA",
+    desc: "Resumos revisados dos temas do edital, sugeridos a partir dos seus erros, e a Vera, que explica a dúvida na hora.",
   },
 ];
 
@@ -59,7 +63,11 @@ export function PreLaunch() {
         <div className="mx-auto flex max-w-6xl items-center gap-2.5 px-6 py-4">
           <Image src="/logo.png" alt="" width={32} height={32} className="rounded-[9px]" />
           <span className="text-lg font-extrabold tracking-tight text-slate-900">estuda.app</span>
-          <ThemeToggle className="ml-auto" />
+          <nav className="ml-auto hidden items-center gap-6 text-sm font-medium text-slate-600 sm:flex">
+            <Link href="/simulados" className="hover:text-slate-900">Simulados</Link>
+            <Link href="/sobre" className="hover:text-slate-900">Quem somos</Link>
+          </nav>
+          <ThemeToggle className="ml-auto sm:ml-6" />
         </div>
       </header>
 
@@ -122,7 +130,11 @@ export function PreLaunch() {
           </div>
         </section>
 
-        <section className="py-20 text-center">
+        <UpcomingPackages items={upcomingPackages()} placement="prelaunch_simulados" />
+
+        <FoundersBlock />
+
+        <section id="aviso" className="scroll-mt-20 py-20 text-center">
           <div className="mx-auto max-w-2xl px-6">
             <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Estamos quase lá</h2>
             <p className="mt-3 text-slate-600">O estuda.app chega em breve à App Store e ao Google Play. Deixe seu contato e avisamos no lançamento.</p>

@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { FounderCards } from "@/components/FounderCards";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FOUNDER_STATS } from "@/components/FoundersBlock";
+import { FOUNDER_NAMES } from "@/lib/founders";
+import { PRELAUNCH } from "@/lib/launch";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "/sobre",
   "Quem somos | Estuda",
-  "O estuda.app foi criado por dois concurseiros com mais de 5 aprovações em concursos públicos federais, estaduais e municipais.",
+  `O estuda.app foi criado por ${FOUNDER_NAMES}, concurseiros que somam 5 ou mais aprovações em concursos federais, estaduais e municipais.`,
 );
 
 // The tutor's persona name. The app still calls it "Tutor com IA", so this
@@ -103,21 +106,27 @@ export default function AboutPage() {
             <span className="text-lg font-extrabold tracking-tight text-slate-900">estuda.app</span>
           </Link>
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex">
-            <Link href="/#mentor" className="hover:text-slate-900">Como funciona</Link>
-            <Link href="/#recursos" className="hover:text-slate-900">Recursos</Link>
-            <Link href="/#preco" className="hover:text-slate-900">Preço</Link>
+            {/* The pre-launch home has none of these sections yet. */}
+            {!PRELAUNCH && (
+              <>
+                <Link href="/#mentor" className="hover:text-slate-900">Como funciona</Link>
+                <Link href="/#recursos" className="hover:text-slate-900">Recursos</Link>
+                <Link href="/#preco" className="hover:text-slate-900">Preço</Link>
+              </>
+            )}
+            <Link href="/simulados" className="hover:text-slate-900">Simulados</Link>
             <Link href="/sobre" aria-current="page" className="font-bold text-slate-900">Quem somos</Link>
-            <Link href="/#faq" className="hover:text-slate-900">Dúvidas</Link>
+            {!PRELAUNCH && <Link href="/#faq" className="hover:text-slate-900">Dúvidas</Link>}
           </nav>
           <div className="flex items-center gap-3">
             <span className="hidden sm:block">
               <ThemeToggle />
             </span>
             <Link
-              href="/#preco"
+              href={PRELAUNCH ? "/#aviso" : "/#preco"}
               className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
-              Assinar
+              {PRELAUNCH ? "Quero ser avisado" : "Assinar"}
             </Link>
           </div>
         </div>
@@ -130,7 +139,7 @@ export default function AboutPage() {
             Feito por quem já foi aprovado
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-slate-600">
-            O estuda.app nasceu de dois concurseiros que passaram anos do outro lado da prova: edital em PDF, simulado errado na véspera e a
+            O estuda.app é de {FOUNDER_NAMES}, dois concurseiros que passaram anos do outro lado da prova: edital em PDF, simulado errado na véspera e a
             dúvida de estar estudando o que realmente cai.
           </p>
         </section>
@@ -147,6 +156,11 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <section aria-labelledby="fundadores" className="mx-auto max-w-6xl px-6 pt-20">
+          <h2 id="fundadores" className="mb-8 scroll-mt-24 text-3xl font-extrabold tracking-tight text-slate-900">Quem criou o estuda.app</h2>
+          <FounderCards />
+        </section>
+
         <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_2fr]">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-brand">Nossa história</p>
@@ -154,7 +168,7 @@ export default function AboutPage() {
           </div>
           <div className="flex flex-col gap-5 text-base leading-relaxed text-slate-700">
             <p>
-              Entre nós dois, somamos mais de cinco aprovações em concursos públicos, nas esferas federal, estadual e municipal.
+              Entre nós dois, somamos cinco ou mais aprovações em concursos públicos, nas esferas federal, estadual e municipal.
             </p>
             <p>
               O que fez diferença foi o método que fomos ajustando prova após prova: menos material acumulado e mais questão resolvida, foco
@@ -205,7 +219,7 @@ export default function AboutPage() {
               <span className="rounded-full bg-brand-dark px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white">Inteligência artificial</span>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">Conheça a {TUTOR_NAME}, sua tutora com IA</h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700">
-                A {TUTOR_NAME} reúne o jeito de estudar dos fundadores e conversa com você como a colega que passou antes: explica o erro, aponta o
+                A {TUTOR_NAME} reúne o jeito de estudar dos fundadores e ajuda você no meio do estudo: explica o erro, aponta o
                 que revisar e lembra de manter o ritmo. Ela é uma inteligência artificial, e sempre vai deixar isso claro.
               </p>
             </div>
@@ -230,13 +244,13 @@ export default function AboutPage() {
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-16 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-50">Estude com o método de quem passou</h2>
-              <p className="mt-2 text-slate-300">Grátis para começar. 7 dias de Premium para testar tudo.</p>
+              <p className="mt-2 text-slate-300">{PRELAUNCH ? "Lançamento em breve para iOS e Android. Grátis para começar." : "Grátis para começar. 7 dias de Premium para testar tudo."}</p>
             </div>
             <Link
-              href="/#preco"
+              href={PRELAUNCH ? "/#aviso" : "/#preco"}
               className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
-              Começar grátis
+              {PRELAUNCH ? "Quero ser avisado" : "Começar grátis"}
             </Link>
           </div>
         </section>
